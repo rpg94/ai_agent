@@ -11,7 +11,6 @@ def get_files_info(working_directory, directory):
         working_directory_path = os.path.abspath(working_directory)
 
         if directory_path.startswith(working_directory_path) == False:
-            # why is this being called for get_files_info("calculator", ".")?
             return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
         
 
