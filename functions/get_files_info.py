@@ -1,9 +1,5 @@
 import os
 
-"""
-Added a bunch of test stuff in this directory and main, remove them once test suite is
-implmemented in the root of the project.
-"""
 
 def get_files_info(working_directory, directory):
     try:

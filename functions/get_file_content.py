@@ -23,4 +23,4 @@ def get_file_content(working_directory, file_path):
 
         
     except:
-        raise Exception("Error")
+        raise Exception("Error: ")
