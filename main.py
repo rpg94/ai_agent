@@ -48,8 +48,10 @@ response = client.models.generate_content(
                 ),
         )
 
-print(response.text)
-print(f"Calling function: {response.function_calls[0].name}({response.function_calls[0].args})")
+# still need to check if the response contains function calls
+if response.function_calls: 
+       print(f"Calling function: {response.function_calls[0].name}({response.function_calls[0].args})")
+
 
 
 if len(sys.argv) > 2 and sys.argv[2] == '--verbose':
