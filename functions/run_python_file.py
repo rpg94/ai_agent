@@ -1,4 +1,5 @@
 import os
+import subprocess
 
 def run_python_file(working_directory, file_path):
     try:
@@ -14,8 +15,15 @@ def run_python_file(working_directory, file_path):
         if file_path[-3:] != ".py":
             return f'Error: "{file_path}" is not a Python file.'
         
-        # use subproccess.run to run the python file, timeout in 30 seconds
         
+        result = subprocess.run(["python", dir_file_path], timeout=30, capture_output=True)
+        
+        output_text = f"STDOUT: {result.stdout.decode()} \n STDERR: {result.stderr.decode()}"
+    
+        if result.returncode != 0:
+            output_text += f"\nProcess exited with code {str(result.returncode)}"
 
-    except:
-        pass
+        return output_text
+
+    except Exception as e:
+        return f"Error: executing Python file: {str(e)}"
