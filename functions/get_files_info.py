@@ -1,5 +1,4 @@
 import os
-from google import genai
 from google.genai import types
 
 
@@ -10,11 +9,11 @@ def get_files_info(working_directory, directory):
 
         if directory_path.startswith(working_directory_path) == False:
             return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
-        
+
 
         if os.path.isdir(directory_path) == False:
             return f'Error: "{directory}" is not a directory'
-        
+
         file_info = []
         output_string = ""
 
@@ -29,7 +28,7 @@ def get_files_info(working_directory, directory):
 
         for info in file_info:
             output_string += info
-        
+
         return output_string
 
     except:
@@ -48,4 +47,3 @@ schema_get_files_info = types.FunctionDeclaration(
         },
     ),
 )
-    
