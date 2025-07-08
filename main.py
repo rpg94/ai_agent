@@ -7,6 +7,7 @@ from functions.get_files_info import schema_get_files_info
 from functions.get_file_content import schema_get_file_content
 from functions.run_python_file import schema_run_python_file
 from functions.write_file import schema_write_file
+from functions.call_function import call_function
 
 
 if len(sys.argv) < 2:
@@ -57,12 +58,14 @@ response = client.models.generate_content(
                 ),
         )
 
-# still need to check if the response contains function calls
 if response.function_calls:
-       print(f"Calling function: {response.function_calls[0].name}({response.function_calls[0].args})")
-
-# print(response)
-
+       function_call = response.function_calls[0]
+       function_call_result = call_function(function_call)
+       if function_call_result.parts:
+           if not function_call_result.parts[0].function_response.response:
+               raise Exception("Error: no function response part")
+           if len(sys.argv) > 2 and sys.argv[2] == '--verbose':
+               print(f"-> {function_call_result.parts[0].function_response.response}")
 
 
 if len(sys.argv) > 2 and sys.argv[2] == '--verbose':
